@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<!-- saved from url=(0025)file:///D:/html/html.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essenza Clinic</title>
+    <link href="./Essenza Clinic_files/css2" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background-color: #fff9f9;
+            color: #333;
+        }
+
+        header {
+            background-color: #f0b6c8;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: #fff;
+            object-fit: cover;
+        }
+
+        header h1 {
+            color: #fff;
+            font-size: 2.5em;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: #fff;
+            font-size: 1.1em;
+            margin-top: 5px;
+        }
+
+        
+        nav {
+            background-color: #fff;
+            padding: 10px 0;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #e57373;
+        }
+
+        
+        .carrossel {
+            position: relative;
+            width: 100%;
+            max-height: 550px;
+            overflow: hidden;
+            
+        }
+
+        .carrossel img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            display: none;
+        }
+
+        .carrossel img.ativo {
+            display: block;
+            animation: fade 1s ease-in-out;
+        }
+
+        @keyframes fade {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+
+    
+        .controles {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+        }
+
+        .btn {
+    background-color: rgba(0, 0, 0, 0);
+    border: none;
+    color: #ffffff;
+    font-size: 5.5em;      
+    padding: 15px 20px;   
+    cursor: pointer;
+    border-radius: 0%;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: rgba(0, 0, 0, 0);
+    transform: scale(1.1);
+}
+
+
+        
+        section {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .sobre {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sobre img {
+            width: 320px;
+            border-radius: 10px;
+            margin: 20px;
+        }
+
+        .sobre-texto {
+            max-width: 500px;
+        }
+
+        .sobre-texto h2 {
+            color: #e57373;
+            margin-bottom: 15px;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #e57373;
+        }
+
+        .form-grupo {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        input:focus, select:focus {
+            border-color: #e57373;
+            outline: none;
+            box-shadow: 0 0 5px rgba(229, 115, 115, 0.5);
+        }
+
+        button {
+            background-color: #e57373;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #d74c4c;
+        }
+
+        footer {
+            background-color: #f0b6c8;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+.servicos-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.servico {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 300px;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.servico:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.servico img {
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.servico h3 {
+    color: #e57373;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.servico p {
+    font-size: 0.95em;
+    color: #555;
+    line-height: 1.5;
+}
+
+
+@media (max-width: 900px) {
+    .servicos-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .servico {
+        width: 90%;
+    }
+}
+
+        @media (max-width: 768px) {
+            .sobre {
+                flex-direction: column;
+            }
+
+            .carrossel img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+  <div class="logo">
+    <img src="./Essenza Clinic_files/vvv.jpg" alt="Logo da Essenza Clinic">
+    <div>
+      <h1>Essenza Clinic</h1>
+      <p>Estética e bem-estar em sua melhor forma</p>
+    </div>
+  </div>
+</header>
+
+
+    <nav>
+        <a href="file:///D:/html/html.html#sobre">Sobre</a>
+        <a href="file:///D:/html/html.html#servicos">Serviços</a>
+        <a href="file:///D:/html/html.html#agendamento">Agendamento</a>
+        <a href="file:///D:/html/html.html#contato">Contato</a>
+    </nav>
+
+
+    <div class="carrossel">
+        <img src="./Essenza Clinic_files/ggg.png" class="" alt="Clínica de estética - Sala 1">
+        <img src="./Essenza Clinic_files/massagem-facial-lifting-relaxamento-1707156951658_v2_4x3.jpg" alt="Tratamento facial" class="ativo">
+        <img src="./Essenza Clinic_files/Massagem-Relaxante-1024x768.jpg" alt="Ambiente da Essenza Clinic" class="">
+
+        <div class="controles">
+            <button class="btn" id="anterior">❮</button>
+            <button class="btn" id="proximo">❯</button>
+        </div>
+    </div>
+
+    <section id="sobre">
+        <div class="sobre">
+            <div class="sobre-texto">
+                <h2>Sobre a Essenza Clinic</h2>
+                <p>Na <strong>Essenza Clinic</strong>, acreditamos que a beleza nasce do equilíbrio entre corpo e mente. Oferecemos tratamentos personalizados e tecnologia de ponta para cuidar da sua pele, corpo e autoestima com excelência e carinho.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos">
+    <h2 style="text-align:center; color:#e57373; margin-bottom:40px;">Nossos Serviços</h2>
+
+    <div class="servicos-container">
+        <div class="servico">
+            <img src="./Essenza Clinic_files/lll.jpeg" alt="Massagem Modeladora">
+            <h3>Massagem Modeladora</h3>
+            <p>Modela o corpo, ativa a circulação e ajuda na redução de medidas com movimentos firmes e ritmados.</p>
+        </div>
+
+        <div class="servico">
+            <img src="./Essenza Clinic_files/Massagem-Relaxante-1024x768.jpg" alt="Massagem Relaxante">
+            <h3>Massagem Relaxante</h3>
+            <p>Ideal para aliviar o estresse e a tensão muscular, proporcionando bem-estar e tranquilidade imediata.</p>
+        </div>
+
+        <div class="servico">
+            <img src="./Essenza Clinic_files/massagem-facial-lifting-relaxamento-1707156951658_v2_4x3.jpg" alt="Massagem Facial">
+            <h3>Massagem Facial</h3>
+            <p>Estimula a circulação facial, melhora o tônus da pele e proporciona um efeito lifting natural e relaxante.</p>
+        </div>
+    </div>
+</section>
+
+
+    <section id="agendamento">
+        <form onsubmit="event.preventDefault(); alert(&#39;Agendamento enviado com sucesso!&#39;);">
+            <h2>Agende seu horário</h2>
+
+            <div class="form-grupo">
+                <label for="nome">Nome completo:</label>
+                <input type="text" id="nome" name="nome" required="">
+            </div>
+
+            <div class="form-grupo">
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required="">
+            </div>
+
+            <div class="form-grupo">
+                <label for="telefone">Telefone:</label>
+                <input type="tel" id="telefone" name="telefone" required="">
+            </div>
+
+            <div class="form-grupo">
+                <label for="servico">Serviço desejado:</label>
+                <select id="servico" name="servico" required="">
+                    <option value="">Selecione...</option>
+                    <option>Massagem modeladora</option>
+                    <option>Massagem relaxante</option>
+                    <option>Massagem facial</option>
+                </select>
+            </div>
+
+            <div class="form-grupo">
+                <label for="profissional">Profissional:</label>
+                <select id="profissional" name="profissional" required="">
+                    <option value="">Selecione...</option>
+                    <option>Vitória Aparecida</option>
+                    <option>Emilly Moura</option>
+                    <option>Lídia Vitória</option>
+                    <option>Thayane Rebeca</option>
+                    <option>Ariele Maria</option>
+                    <option>Winny Bittencourt</option>
+                </select>
+            </div>
+
+            <div class="form-grupo">
+                <label for="data">Data:</label>
+                <input type="date" id="data" name="data" required="">
+            </div>
+
+            <div class="form-grupo">
+                <label for="hora">Horário:</label>
+                <input type="time" id="hora" name="hora" required="">
+            </div>
+
+            <button type="submit">Confirmar Agendamento</button>
+        </form>
+    </section>
+
+    <footer id="contato">
+        <p>📍 Av. das Rosas, 250 - Centro, São Paulo - SP</p>
+        <p>📞 (11) 98765-4321 | ✉️ contato@essenzaclinic.com.br</p>
+        <p>© 2025 Essenza Clinic - Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        const imagens = document.querySelectorAll('.carrossel img');
+        let indice = 0;
+
+        document.getElementById('proximo').addEventListener('click', () => {
+            imagens[indice].classList.remove('ativo');
+            indice = (indice + 1) % imagens.length;
+            imagens[indice].classList.add('ativo');
+        });
+
+        document.getElementById('anterior').addEventListener('click', () => {
+            imagens[indice].classList.remove('ativo');
+            indice = (indice - 1 + imagens.length) % imagens.length;
+            imagens[indice].classList.add('ativo');
+        });
+
+    
+        setInterval(() => {
+            imagens[indice].classList.remove('ativo');
+            indice = (indice + 1) % imagens.length;
+            imagens[indice].classList.add('ativo');
+        }, 10000);
+    </script>
+
+
+
+</body></html>
